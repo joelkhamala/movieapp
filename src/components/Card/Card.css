@@ -1,0 +1,140 @@
+/* Centering the card */
+.card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  
+  /* Card Styling */
+  .card {
+    width: 100%;
+    max-width: 220px;
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .card:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Overlay */
+  .overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 15px;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+  
+  .card:hover .overlay {
+    opacity: 1;
+  }
+  
+  /* Title */
+  .title {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  /* Description */
+  .description {
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 5px;
+  }
+  
+  /* Responsive Layout */
+  .card-container {
+    display: grid;
+    gap: 20px;
+    padding: 40px;
+    margin-top: 10vh;
+    justify-content: center;
+  }
+  
+  .load-more-button {
+    background-color: #ffcc00;
+    color: #222;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 20px auto;
+    display: block;
+    transition: background-color 0.3s ease;
+  }
+  
+  .load-more-button:hover {
+    background-color: #e6b800;
+  }
+
+  .watch-now {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #ff0000;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s ease;
+  }
+  
+  .watch-now:hover {
+    background: #cc0000;
+  }
+  
+  .no-stream {
+    color: gray;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  
+  
+  /* Large Screens - 4 Columns */
+  @media (min-width: 1024px) {
+    .card-container {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+  
+  /* Small Screens - 2 Columns */
+  @media (max-width: 768px) {
+    .card-container {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 5vh;
+    }
+    .card{
+      height: 500px;
+    }
+  }
+  
+  /* Extra Small Screens - 1 Column */
+  @media (max-width: 480px) {
+    .card-container {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  
+    .card {
+      max-width: 90%;
+    }
+  }
+  

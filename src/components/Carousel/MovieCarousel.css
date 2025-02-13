@@ -1,0 +1,144 @@
+.movie-carousel {
+  top: 150px; /* Adjusted for better positioning */
+  margin: auto;
+  padding: 20px 0;
+  /* max-width: 1200px; Keeps it within a nice width on large screens */
+  /* width: 90%; */
+}
+
+/* Main Movie Slide */
+.movie-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a1a;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+  padding: 40px;
+  /* border-radius: 10px; */
+  height: 80vh;
+}
+
+/* Movie Image */
+.movie-image {
+  flex: 1;
+  max-width: 45%;
+  text-align: center;
+}
+
+.movie-image img {
+  width: 100%;
+  max-width: 250px;
+  margin-top: 8vh;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Movie Details */
+.movie-details {
+  flex: 1;
+  padding: 20px;
+  color: white;
+}
+
+.movie-details h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.movie-details p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Watch Now Button */
+.watch-now {
+  background-color: #ff3d00;
+  border: none;
+  padding: 14px 24px;
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.watch-now:hover {
+  background-color: #e60000;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .movie-slide {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    padding: 30px;
+  }
+
+  .movie-image {
+    max-width:100%;
+    margin-bottom: 20px;
+  }
+
+  .movie-details {
+    padding: 10px;
+  }
+
+  .movie-details h3 {
+    font-size: 24px;
+  }
+
+  .movie-details p {
+    font-size: 16px;
+  }
+
+  .watch-now {
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-carousel {
+    /* width: 95%; */
+    top: 100px;
+  }
+
+  .movie-slide {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+  }
+
+  .movie-image {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .movie-image img {
+    width: 100%;
+    max-width:350px;
+  }
+
+
+  .movie-details {
+    padding: 10px;
+    text-align: center;
+  }
+
+  .movie-details h3 {
+    font-size: 22px;
+  }
+
+  .movie-details p {
+    font-size: 14px;
+  }
+
+  .watch-now {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}

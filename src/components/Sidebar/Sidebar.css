@@ -1,0 +1,246 @@
+/* General Styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ecf0f1; /* Light background for contrast */
+}
+
+/* Sidebar for small screens */
+.sidebar {
+  width: 280px; /* Slightly wider for better spacing */
+  height: 100vh;
+  background-color: #34495e; /* Darker shade for a modern look */
+  color: white;
+  position: fixed;
+  top: 0; /* Fixed to the top */
+  left: -280px; /* Hide off-screen */
+  transition: left 0.3s ease;
+  z-index: 1000; /* Higher z-index for sidebar */
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.5); /* Add shadow for depth */
+}
+
+.sidebar.open {
+  left: 0; /* Slide in */
+}
+
+.sidebar-close {
+  background: none;
+  border: none;
+  color: #e74c3c; /* Bright color for close button */
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  position: absolute;
+  right: 15px; /* Adjusted for better positioning */
+  top: 15px;
+}
+
+/* Navigation styles */
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0; /* Added margin to separate from top */
+}
+
+.sidebar-nav ul li {
+  position: relative; /* For pseudo-element positioning */
+  margin: 10px 0; /* Space between items */
+}
+
+.sidebar-nav ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px; /* Underline effect */
+  background: transparent; /* Initially transparent */
+  transition: background 0.3s ease; /* Smooth transition */
+}
+
+.sidebar-nav ul li:hover::before {
+  background: #ffcc00; /* Underline color on hover */
+}
+
+.sidebar-nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  display: block; /* Make the entire list item clickable */
+  padding: 10px 15px; /* Adjusted padding for good spacing */
+  border-radius: 5px; /* Rounded corners for links */
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
+}
+
+.sidebar-nav ul li a:hover {
+  background-color: rgba(255, 204, 0, 0.2); /* Light background on hover */
+  color: #f39c12; /* Change text color on hover */
+  transform: translateY(-2px); /* Slight upward movement */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Shadow effect on hover */
+}
+
+/* Inline menu for large screens */
+.inline-menu {
+  display: none; /* Hide by default */
+}
+
+.inline-menu .sidebar-nav ul {
+  display: flex;
+  justify-content: center;
+  background-color: #34495e; /* Match sidebar color */
+  padding: 10px 0;
+  margin: 0;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.inline-menu .sidebar-nav ul li {
+  padding: 0 20px;
+  margin: 0 10px; /* Space between items */
+}
+
+.inline-menu .sidebar-nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  transition: background 0.3s ease; /* Smooth background transition */
+}
+
+.inline-menu .sidebar-nav ul li a:hover {
+  background-color: rgba(255, 204, 0, 0.2); /* Light background on hover */
+  color: #f39c12; /* Change text color on hover */
+}
+
+/* Floating Inline Menu */
+.inline-menu {
+  position: fixed; /* Fixed positioning to make it float */
+  top: 60px; /* Adjust this based on your header height */
+  left: 0;
+  width: 100%;
+  z-index: 1100; /* Higher z-index to float above other menus */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Add shadow for depth */
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* Ensure dropdown is full-width below header */
+.dropdown-container {
+  position: absolute;
+  top: 60px; /* Adjust based on header height */
+  left: 0;
+  width: 100%;
+  background: #34495e; /* Match dropdown with sidebar */
+  z-index: 1000;
+  padding: 10px 0;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Genres list in a single line */
+.dropdown-menu {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px;
+  overflow-x: auto; /* Allow horizontal scrolling on small screens */
+}
+
+.dropdown-menu li {
+  display: inline-block;
+}
+
+.dropdown-menu li a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.dropdown-menu li a:hover {
+  background: #e74c3c; /* Highlight on hover */
+}
+
+/* Buttons */
+.button-movie {
+  background-color: #ff5733; /* Example color for Movies */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.button-movie:hover {
+  background-color: #c70039; /* Darker shade on hover */
+}
+
+.button-tv {
+  background-color: #33c1ff; /* Example color for TV Shows */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.button-tv:hover {
+  background-color: #007bb8; /* Darker shade on hover */
+}
+
+/* Improve small screen display */
+@media (max-width: 768px) {
+  .dropdown-menu {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+  .dropdown-menu li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -280px; /* Hide sidebar on small screens */
+  }
+
+  .sidebar.open {
+    left: 0; /* Show on open */
+  }
+}
+
+@media (min-width: 769px) {
+  .sidebar {
+    display: none; /* Hide sidebar on large screens */
+  }
+
+  .inline-menu {
+    display: block; /* Show inline menu on large screens */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Add shadow for depth */
+  }
+
+  .header-menu {
+    display: none; /* Hide menu button on large screens */
+  }
+}
