@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "./Sidebar.css";
+import SearchInput from "../Button/SearchInput";
 
 const API_KEY = "474ec788cd07b304857c757670a8f61d"; // Replace with your actual API key
 
@@ -71,8 +72,8 @@ const Sidebar = ({ isOpen, onClose }) => {
         <nav className="sidebar-nav" ref={dropdownRef}>
           <ul>
             <li><Link to="/" onClick={handleNavClick}>Home</Link></li>
-            <li><Link to="/movies" onClick={handleNavClick}>Movies</Link></li>
-            <li><Link to="/series" onClick={handleNavClick}>Series</Link></li>
+            {/* <li><Link to="/movies" onClick={handleNavClick}>Movies</Link></li>
+            <li><Link to="/series" onClick={handleNavClick}>Series</Link></li> */}
             <li><Link to="/tv_shows" onClick={handleNavClick}>TV Shows</Link></li>
 
             {/* Movie/TV Dropdown */}
@@ -112,6 +113,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             <li><Link to="/favorites" onClick={handleNavClick}>Favorites</Link></li>
             <li><Link to="/watchlist" onClick={handleNavClick}>Watchlist</Link></li>
             <li><Link to="/about" onClick={handleNavClick}>About</Link></li>
+            <li><SearchInput /></li>
           </ul>
         </nav>
       </div>
@@ -122,8 +124,8 @@ const Sidebar = ({ isOpen, onClose }) => {
           <nav className="sidebar-nav" ref={dropdownRef}>
             <ul>
               <li><Link to="/" onClick={handleNavClick}>Home</Link></li>
-              <li><Link to="/movies" onClick={handleNavClick}>Movies</Link></li>
-              <li><Link to="/series" onClick={handleNavClick}>Series</Link></li>
+              {/* <li><Link to="/movies" onClick={handleNavClick}>Movies</Link></li>
+              <li><Link to="/series" onClick={handleNavClick}>Series</Link></li> */}
               <li><Link to="/tv_shows" onClick={handleNavClick}>TV Shows</Link></li>
 
               {/* Movie/TV Dropdown */}
@@ -171,6 +173,7 @@ const Sidebar = ({ isOpen, onClose }) => {
               <li><Link to="/favorites" onClick={handleNavClick}>Favorites</Link></li>
               <li><Link to="/watchlist" onClick={handleNavClick}>Watchlist</Link></li>
               <li><Link to="/about" onClick={handleNavClick}>About</Link></li>
+              <li><SearchInput /></li>
             </ul>
           </nav>
         </div>

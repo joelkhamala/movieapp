@@ -5,7 +5,7 @@ const Home = () => {
   return(
     <>
     <h1>Welcome to the Movie App</h1>
-    <MoviesCard />
+    <MoviesCard type="movie" />
   </>
 );
 };

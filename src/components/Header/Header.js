@@ -15,7 +15,7 @@ const Header = () => {
         <h1 className="header-title">Joels Movie DB</h1>
         <button className="header-menu" onClick={toggleSidebar}>☰</button>
       </header>
-      <Sidebar isOpen={isSidebarOpen} onClose={toggleSidebar} />
+      {/* <Sidebar isOpen={isSidebarOpen} onClose={toggleSidebar} /> */}
     </>
   );
 };
