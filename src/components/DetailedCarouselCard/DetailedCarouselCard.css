@@ -1,0 +1,17 @@
+.details-button {
+  padding: 10px 15px;
+  background-color: #f5c518; /* Golden-yellow */
+  color: #000; /* Black text */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 10px; /* Add some space above it */
+  text-decoration: none; /* Remove underline if it's an anchor */
+  display: inline-block; /* Allow padding and margin */
+  transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+.details-button:hover {
+  background-color: #ffda60; /* Lighter gold on hover */
+} 

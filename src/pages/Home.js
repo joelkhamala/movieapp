@@ -1,10 +1,11 @@
 import React from "react";
 import MoviesCard from "../components/Card/MoviesCard";
+import MovieCarousel from "../components/Carousel/MovieCarousel";
 
 const Home = () => {
   return(
     <>
-    <h1>Welcome to the Movie App</h1>
+    <MovieCarousel />
     <MoviesCard type="movie" />
   </>
 );

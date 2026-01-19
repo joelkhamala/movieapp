@@ -1,0 +1,286 @@
+/* src/components/Card/DetailedCarouselCard.css */
+
+.detailed-carousel-card {
+  flex: 0 0 100%; /* Make the card fill the container width */
+  max-width: 100%; /* Ensure it doesn't exceed container width */
+  display: flex; /* Arrange poster and details side-by-side */
+  gap: 30px; /* Space between poster and details */
+  background: rgba(20, 20, 20, 0.9); /* Darker background for the card - kept for now */
+  border-radius: 0; /* Remove rounded corners */
+  overflow: hidden;
+  box-shadow: none; /* Remove card shadow */
+  align-items: center; /* Vertically center content */
+  padding: 25px; /* Keep internal padding */
+  color: #ffffff; /* Default text color */
+  border: none; /* Remove card border */
+  transition: transform 0.3s ease-in-out; /* Keep transition for potential hover effects if any */
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+.detailed-carousel-card:hover {
+    transform: scale(1.0); /* Remove scale on hover */
+}
+
+.card-poster {
+  flex-shrink: 0; /* Prevent shrinking */
+  width: 250px; /* Fixed width for the poster */
+  border-radius: 8px; /* Rounded corners for the poster */
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); /* Poster shadow */
+}
+
+.card-poster img {
+  display: block;
+  width: 100%;
+  height: auto; /* Maintain aspect ratio */
+}
+
+.no-poster {
+  width: 100%;
+  height: 375px; /* Approximate height based on 2:3 aspect ratio of 250px width */
+  background-color: #333; /* Grey background for no poster */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 1em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.card-details {
+  flex-grow: 1; /* Allow details to take remaining space */
+  min-width: 0; /* Allow details to shrink if needed */
+}
+
+.card-details h2 {
+  font-size: 2em; /* Title font size */
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #ffffff;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px; /* Space between meta items */
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9em;
+}
+
+.card-rating {
+  font-weight: bold;
+}
+
+/* Add styles for other meta items if added */
+
+.card-description {
+  font-size: 1em;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card-providers {
+  margin-top: 15px;
+}
+
+.card-providers h3 {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  color: var(--accent-color); /* Accent color for heading */
+  text-transform: uppercase;
+}
+
+.provider-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Space between provider logos */
+  align-items: center;
+}
+
+.provider-logo {
+  width: 40px; /* Size for provider logos */
+  height: 40px; /* Size for provider logos */
+  object-fit: contain;
+  border-radius: 5px; /* Rounded corners for logos */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  background-color: #ffffff; /* White background */
+  padding: 3px;
+}
+
+.card-actions {
+  margin-top: auto; /* Push actions to the bottom */
+}
+
+.view-details-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--accent-color); /* Use accent color for background */
+  color: #000; /* Black text for contrast */
+  text-decoration: none;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.view-details-button:hover {
+  background-color: #ffd700; /* Lighter shade on hover */
+  transform: translateY(-1px); /* Slight lift effect on hover */
+}
+
+.details-button {
+  padding: 10px 15px;
+  background-color: #f5c518; /* Golden-yellow */
+  color: #000; /* Black text */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 10px; /* Add some space above it */
+  text-decoration: none; /* Remove underline if it's an anchor */
+  display: inline-block; /* Allow padding and margin */
+  transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+.details-button:hover {
+  background-color: #ffda60; /* Lighter gold on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .detailed-carousel-card {
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center items */
+    gap: 20px;
+    padding: 20px 0; /* Adjust padding to remove horizontal space */
+    flex: 0 0 100%; /* Make the card fill the width on smaller screens too */
+    position: relative; /* Add position relative for absolute positioning of the button */
+  }
+
+  .card-poster {
+    width: 200px; /* Smaller poster */
+  }
+
+  .card-details {
+    width: 100%; /* Details take full width */
+    text-align: center; /* Center align text */
+  }
+
+  .card-details h2 {
+    font-size: 1.8em;
+  }
+
+  .card-meta {
+    justify-content: center; /* Center meta items */
+  }
+
+  .card-description {
+    font-size: 0.95em;
+    text-align: left; /* Keep description left-aligned */
+  }
+
+  .card-providers h3 {
+    text-align: center; /* Center provider heading */
+  }
+
+  .provider-list {
+    justify-content: center; /* Center provider logos */
+  }
+
+  .provider-logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  /* Style the button for small devices */
+  .details-button {
+    opacity: 0; /* Hide the button by default */
+    pointer-events: none; /* Disable clicks when hidden */
+    transition: opacity 0.3s ease; /* Smooth transition */
+  }
+
+  .details-button.show-overlay-button {
+    opacity: 1; /* Show the button when the class is applied */
+    pointer-events: auto; /* Enable clicks when shown */
+    position: absolute; /* Position absolutely over the card */
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust for the button's size */
+    z-index: 10; /* Ensure it's above other card content */
+  }
+
+  /* Style for the darker overlay */
+  .button-overlay {
+    position: absolute; /* Position absolutely over the card */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent dark background */
+    opacity: 0; /* Hide the overlay by default */
+    pointer-events: none; /* Disable clicks when hidden */
+    transition: opacity 0.3s ease; /* Smooth transition */
+    z-index: 5; /* Ensure it's below the button but above card content */
+  }
+
+  .button-overlay.show-overlay {
+    opacity: 1; /* Show the overlay when the class is applied */
+    pointer-events: auto; /* Enable clicks when shown */
+  }
+}
+
+@media (max-width: 480px) {
+  .detailed-carousel-card {
+    gap: 15px;
+    padding: 15px;
+    flex: 0 0 100%; /* Make the card fill the width on very small screens too */
+  }
+
+  .card-poster {
+    width: 150px;
+  }
+
+  .card-details h2 {
+    font-size: 1.6em;
+  }
+
+  .card-meta {
+    font-size: 0.85em;
+  }
+
+  .card-description {
+    font-size: 0.9em;
+  }
+
+  .card-providers h3 {
+    font-size: 1em;
+  }
+
+  .provider-list {
+    gap: 10px;
+  }
+
+  .provider-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .view-details-button {
+    padding: 6px 12px;
+    font-size: 0.8em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .detailed-carousel-card {
+    /* Adjust styles for the detailed carousel card on 1024px screens */
+    /* For example, adjust padding, font sizes, image sizes, etc. */
+  }
+
+  /* Adjust elements within the detailed card as needed */
+} 

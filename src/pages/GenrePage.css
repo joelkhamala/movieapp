@@ -1,0 +1,504 @@
+.genre-page {
+  padding: 20px;
+  padding-top: 80px; /* Space for the category title */
+}
+
+.genre-page h1 {
+  color: var(--light-text);
+  margin-bottom: 40px; /* Increased margin */
+  text-align: center;
+  font-size: 2.6em; /* Larger title */
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.9); /* Stronger text shadow */
+}
+
+.category-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.category-selector::-webkit-scrollbar {
+  height: 6px;
+}
+
+.category-selector::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category-selector::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.category-button {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.category-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.category-button.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+}
+
+.category-title {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  text-align: center;
+  font-size: 1.5rem;
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.category-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, var(--accent-color), #ff6b6b);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Hide scrollbar if react-slick doesn't fully hide it */
+.slick-list {
+  overflow: hidden;
+}
+
+.slick-slider {
+  background: rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+  margin-bottom: 60px;
+  border-radius: 0;
+}
+
+.slick-track {
+  /* react-slick styles this */
+}
+
+.slick-slide {
+  box-sizing: border-box;
+}
+
+/* Styling for react-slick arrows and dots */
+.slick-prev, 
+.slick-next {
+  z-index: 1;
+}
+
+.slick-prev {
+  left: 25px;
+}
+
+.slick-next {
+  right: 25px;
+}
+
+.slick-dots {
+  bottom: 10px;
+}
+
+.slick-dots li button:before {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.slick-dots li.slick-active button:before {
+  color: var(--accent-color);
+}
+
+/* Remove styles for the single hero item layout and the old simple card carousel */
+.genre-hero-single,
+.hero-poster,
+.hero-details,
+.hero-details h2,
+.hero-meta,
+.hero-rating,
+.hero-description,
+.hero-providers,
+.hero-providers h3,
+.provider-list,
+.provider-logo,
+.genre-hero-section,
+.genre-hero-section::-webkit-scrollbar,
+.genre-hero-section::-webkit-scrollbar-track,
+.genre-hero-section::-webkit-scrollbar-thumb,
+.genre-hero-section .card-wrapper,
+.genre-hero-section .card-wrapper:hover,
+.genre-hero-section .card,
+.genre-hero-section .overlay,
+.genre-hero-section .overlay .title,
+.genre-hero-section .overlay .description,
+.genre-hero-section .overlay .watch-now,
+.genre-hero-section .overlay .no-stream {
+  display: none; 
+}
+
+/* Keep existing styles for the main content grid below the hero if any */
+/* Ensure no conflicts with .movies-grid or similar classes */
+
+/* Responsive adjustments for carousel container */
+@media (max-width: 992px) {
+  /* Adjusting padding/positioning for react-slick elements directly */
+   .slick-prev {
+    left: 15px;
+  }
+
+  .slick-next {
+    right: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .genre-page {
+    padding-top: 140px;
+  }
+
+  .category-title {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 0;
+    margin: 0;
+    font-size: 1.8em;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+
+  .category-selector {
+    position: fixed;
+    top: 45px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 5px 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 99;
+    border-bottom: 1px solid rg100px55, 255, 255, 0.1;
+  }
+
+  .category-title::after {
+    display: none;
+  }
+
+  .slick-slider {
+    margin-bottom: 40px;
+  }
+
+  .slick-prev {
+    left: 10px;
+  }
+
+  .slick-next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .genre-page {
+    padding-top: 90px;
+  }
+
+  .category-title {
+    padding: 8px 0;
+    font-size: 1.6em;
+  }
+
+  .category-selector {
+    top: 40px;
+    padding: 5px 20px;
+  }
+
+  .slick-slider {
+    margin-bottom: 30px;
+  }
+
+  .slick-prev {
+    left: 5px;
+  }
+
+  .slick-next {
+    right: 5px;
+  }
+}
+
+/* Keep existing styles for the main content grid below the hero if any */
+/* Ensure no conflicts with .movies-grid or similar classes */
+
+.genre-hero-section {
+  display: flex;
+  overflow-x: auto;
+  gap: 30px; /* Increased gap */
+  padding: 30px 20px; /* Increased padding */
+  margin-bottom: 60px; /* Increased margin */
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-color) rgba(255, 255, 255, 0.2);
+  -webkit-overflow-scrolling: touch;
+  background: rgba(0, 0, 0, 0.95); /* Darker, more opaque background */
+  border-radius: 20px; /* More rounded corners */
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 20px 50px rgba(0, 0, 0, 0.8); /* Stronger inner and outer shadow */
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Slightly stronger border */
+}
+
+/* Custom scrollbar for Webkit browsers */
+.genre-hero-section::-webkit-scrollbar {
+  height: 12px; /* Thicker scrollbar */
+}
+
+.genre-hero-section::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+}
+
+.genre-hero-section::-webkit-scrollbar-thumb {
+  background-color: var(--accent-color);
+  border-radius: 6px;
+}
+
+.genre-hero-section .card-wrapper {
+  flex: 0 0 260px; /* Even larger default card size */
+  width: 260px; /* Ensure consistent width */
+  aspect-ratio: 2 / 3;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8); /* Stronger shadow */
+  border-radius: 16px; /* More rounded corners */
+  overflow: hidden;
+  transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+  background-color: #111; /* Darker fallback background */
+  position: relative;
+}
+
+.genre-hero-section .card-wrapper:hover {
+    transform: translateY(-20px) scale(1.1); /* More dynamic hover effect */
+    box-shadow: 0 35px 60px rgba(0, 0, 0, 0.9); /* More pronounced shadow on hover */
+}
+
+.genre-hero-section .card {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.genre-hero-section .overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 50%); /* Solid black bottom gradient */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px; /* Increased padding */
+    opacity: 1;
+    transition: background 0.4s ease;
+    color: #fff;
+}
+
+.genre-hero-section .overlay .title {
+    font-size: 1.5em; /* Larger title */
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: inherit;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 1); /* Very strong text shadow */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.genre-hero-section .overlay .description {
+    font-size: 1.2em; /* Larger description size */
+    color: rgba(255, 255, 255, 0.95); /* Lighter description text */
+    margin-bottom: 20px; /* Increased margin */
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Allow more lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5; /* Improved readability */
+}
+
+.genre-hero-section .overlay .watch-now, .genre-hero-section .overlay .no-stream {
+    font-size: 1.1em; /* Larger button text */
+    padding: 15px 30px; /* Increased button padding */
+    align-self: flex-start;
+    background-color: var(--accent-color);
+    color: #000;
+    border-radius: 8px; /* More rounded button corners */
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 700; /* Bolder button text */
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.genre-hero-section .overlay .watch-now:hover {
+  background-color: #ffb300; /* Lighter accent on hover */
+  transform: translateY(-4px) scale(1.08); /* More pronounced button hover effect */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .genre-page {
+    padding-top: 140px;
+  }
+
+  .category-title {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    font-size: 2.4em;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    padding: 15px 0;
+  }
+
+  .category-selector {
+    position: fixed;
+    top: 140px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 15px 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 99;
+  }
+
+  .genre-hero-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Larger min size */
+    gap: 40px; /* Adjusted gap */
+    overflow-x: hidden;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin-bottom: 70px; /* Increased margin */
+    border: none;
+  }
+
+  .genre-hero-section .card-wrapper {
+    width: auto;
+    flex: none;
+    flex-shrink: 0;
+    aspect-ratio: 2 / 3;
+     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7); /* Stronger shadow */
+  }
+
+   .genre-hero-section .card-wrapper:hover {
+    transform: translateY(-12px) scale(1.05); /* Adjusted hover effect */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9); /* Stronger shadow on hover */
+}
+
+  .genre-hero-section .overlay .title {
+    font-size: 1.8em; /* Larger title */
+     margin-bottom: 18px;
+  }
+
+  .genre-hero-section .overlay .description {
+     font-size: 1.3em; /* Adjusted description size */
+     -webkit-line-clamp: 5;
+     margin-bottom: 25px;
+     line-height: 1.6;
+  }
+
+  .genre-hero-section .overlay .watch-now, .genre-hero-section .overlay .no-stream {
+    font-size: 1.2em; /* Larger button text */
+    padding: 18px 35px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .genre-page {
+    padding-top: 150px;
+  }
+
+  .genre-hero-section {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Even larger min size */
+    gap: 60px; /* Increased gap */
+     margin-bottom: 100px; /* Increased margin */
+  }
+
+   .genre-hero-section .card-wrapper {
+      aspect-ratio: 2 / 3;
+       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8); /* Stronger shadow */
+   }
+
+    .genre-hero-section .card-wrapper:hover {
+    transform: translateY(-20px) scale(1.08); /* More pronounced hover */
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 1); /* Very strong shadow on hover */
+}
+
+  .genre-hero-section .overlay .title {
+    font-size: 2.2em; /* Larger title */
+     margin-bottom: 25px;
+  }
+
+  .genre-hero-section .overlay .description {
+     font-size: 1.5em; /* Larger description */
+     -webkit-line-clamp: 6; /* Allow more lines */
+     margin-bottom: 35px;
+     line-height: 1.6;
+  }
+
+  .genre-hero-section .overlay .watch-now, .genre-hero-section .overlay .no-stream {
+    font-size: 1.3em; /* Larger button text */
+    padding: 20px 40px;
+  }
+}
+
+/* Responsive adjustments for the title */
+@media (max-width: 768px) {
+  .genre-title {
+    font-size: 1.8em;
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+  .genre-title::after {
+    width: 60px;
+    height: 3px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .genre-title {
+    font-size: 1.6em;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .genre-title::after {
+    width: 40px;
+    height: 2px;
+    margin-top: 6px;
+  }
+} 
